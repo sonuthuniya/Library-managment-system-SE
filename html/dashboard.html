@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/sonu.css">
+  <!-- Chart.js for Donut and Line charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-book-open-reader brand-icon"></i>
+        <h2>Library<br>Management<br>System</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
+        <a href="issue-books.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
+        <a href="return-books.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-menu bottom-menu">
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+      <div class="sidebar-quote">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Read • Learn • Grow</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars menu-toggle"></i>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search books, students...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-badge">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">2</span>
+          </div>
+          <div class="user-profile">
+            <i class="fa-solid fa-circle-user avatar"></i>
+            <span>Admin</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Welcome Banner -->
+      <section class="banner-card">
+        <div class="banner-text">
+          <h1>Welcome Back, Admin! 👋</h1>
+          <p>Manage your library easily and efficiently.</p>
+        </div>
+      </section>
+
+      <!-- Metric KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card blue">
+          <div class="kpi-icon"><i class="fa-solid fa-book"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-label">Total Books</span>
+            <h2 id="total-books-count">120</h2>
+          </div>
+          <span class="kpi-growth"><i class="fa-solid fa-arrow-trend-up"></i> +5%</span>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-label">Available Books</span>
+            <h2 id="available-books-count">95</h2>
+          </div>
+          <span class="kpi-growth"><i class="fa-solid fa-arrow-trend-up"></i> +3%</span>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-icon"><i class="fa-solid fa-bookmark"></i></div>
+          <div class="kpi-info">
+            <span class="kpi-label">Issued Books</span>
+            <h2 id="issued-books-count">25</h2>
+          </div>
+          <span class="kpi-growth"><i class="fa-solid fa-arrow-trend-up"></i> +2%</span>
+        </div>
+      </section>
+
+      <!-- Visual Analytics Section -->
+      <section class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-pie"></i> Library Overview</h3>
+          </div>
+          <div class="chart-wrapper donut-wrapper">
+            <canvas id="overviewChart"></canvas>
+            <div class="donut-center-text">
+              <strong id="donut-total">120</strong>
+              <small>Total Books</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-line"></i> Book Statistics</h3>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="statisticsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feeds & Lists Section -->
+      <section class="bottom-grid">
+        <div class="feed-card">
+          <div class="feed-header">
+            <h3><i class="fa-regular fa-clock"></i> Recent Activities</h3>
+            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <ul class="activity-list" id="activity-list">
+            <li>
+              <div class="icon-wrap green-bg"><i class="fa-solid fa-book-medical"></i></div>
+              <div class="activity-text">
+                <p>New book added: <strong>Data Structures</strong></p>
+                <small>2 hours ago</small>
+              </div>
+            </li>
+            <li>
+              <div class="icon-wrap blue-bg"><i class="fa-solid fa-user"></i></div>
+              <div class="activity-text">
+                <p>Book issued to <strong>Ravi Kumar</strong></p>
+                <small>3 hours ago</small>
+              </div>
+            </li>
+            <li>
+              <div class="icon-wrap green-bg"><i class="fa-solid fa-rotate-left"></i></div>
+              <div class="activity-text">
+                <p>Book returned: <strong>Python Programming</strong></p>
+                <small>5 hours ago</small>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <h3><i class="fa-solid fa-star"></i> Top Books</h3>
+            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <ul class="rank-list">
+            <li>
+              <span class="rank-num">1</span>
+              <div class="mini-book-cover blue-book">Python</div>
+              <div class="book-info">
+                <strong>Python Programming</strong>
+                <small>Guido van Rossum</small>
+              </div>
+              <span class="checkout-count">45 times</span>
+            </li>
+            <li>
+              <span class="rank-num">2</span>
+              <div class="mini-book-cover green-book">DSA</div>
+              <div class="book-info">
+                <strong>Data Structures</strong>
+                <small>GeeksforGeeks</small>
+              </div>
+              <span class="checkout-count">38 times</span>
+            </li>
+            <li>
+              <span class="rank-num">3</span>
+              <div class="mini-book-cover brown-book">Web</div>
+              <div class="book-info">
+                <strong>Web Development</strong>
+                <small>Jon Duckett</small>
+              </div>
+              <span class="checkout-count">32 times</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/member1.js"></script>
+</body>
+</html>

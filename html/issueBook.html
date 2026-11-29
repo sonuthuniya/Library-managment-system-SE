@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Issue Books</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/manvendra.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-book-open-reader brand-icon"></i>
+        <h2>Library<br>Management<br>System</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
+        <a href="issueBook.html" class="nav-item active"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
+        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-menu bottom-menu">
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars menu-toggle"></i>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search circulation...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-badge"><i class="fa-regular fa-bell"></i><span class="badge">2</span></div>
+          <div class="user-profile"><i class="fa-solid fa-circle-user avatar"></i><span>Admin</span></div>
+        </div>
+      </header>
+
+      <section class="banner-card">
+        <div class="banner-icon-wrap"><i class="fa-solid fa-hand-holding-hand"></i></div>
+        <div class="banner-text">
+          <h1>Issue Book to Student</h1>
+          <p>Assign books to registered students and establish return due dates.</p>
+        </div>
+      </section>
+
+      <div class="issue-container">
+        <!-- Issue Book Form -->
+        <div class="issue-form-card">
+          <h2 class="form-subheading">Issue Details</h2>
+          <form id="issueBookForm">
+            <div class="form-group">
+              <label>Select Book</label>
+              <select id="issueBookSelect" required>
+                <option value="" disabled selected>Choose Book</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Select Student</label>
+              <select id="issueStudentSelect" required>
+                <option value="" disabled selected>Choose Student</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Issue Date</label>
+              <input type="date" id="issueDate" required>
+            </div>
+            <div class="form-group">
+              <label>Due Date</label>
+              <input type="date" id="dueDate" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+              <i class="fa-solid fa-check"></i> Issue Book
+            </button>
+          </form>
+        </div>
+
+        <!-- Currently Issued Table -->
+        <div class="table-card">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Book Title</th>
+                <th>Student</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="issuedTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/comman.js"></script>
+  <script src="/js/manvendra.js"></script>
+</body>
+</html>

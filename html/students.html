@@ -1,0 +1,112 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Students</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/manvendra.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-book-open-reader brand-icon"></i>
+        <h2>Library<br>Management<br>System</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
+        <a href="issueBook.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
+        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
+        <a href="students.html" class="nav-item active"><i class="fa-solid fa-user-group"></i> Students</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-menu bottom-menu">
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars menu-toggle"></i>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search students...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-badge"><i class="fa-regular fa-bell"></i><span class="badge">2</span></div>
+          <div class="user-profile"><i class="fa-solid fa-circle-user avatar"></i><span>Admin</span></div>
+        </div>
+      </header>
+
+      <section class="banner-card">
+        <div class="banner-icon-wrap"><i class="fa-solid fa-user-graduate"></i></div>
+        <div class="banner-text">
+          <h1>Student Directory</h1>
+          <p>Register and manage active student library cardholders.</p>
+        </div>
+      </section>
+
+      <div class="student-container">
+        <!-- Add Student Form -->
+        <div class="student-form-card">
+          <h2 class="form-subheading">Register Student</h2>
+          <form id="addStudentForm">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="studentName" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label>Roll / ID Number</label>
+              <input type="text" id="studentRoll" placeholder="e.g. CS2026-04" required>
+            </div>
+            <div class="form-group">
+              <label>Department</label>
+              <select id="studentDept" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Tech">Information Tech</option>
+                <option value="Electronics">Electronics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="studentEmail" placeholder="student@college.edu" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+              <i class="fa-solid fa-user-plus"></i> Add Student
+            </button>
+          </form>
+        </div>
+
+        <!-- Student List Table -->
+        <div class="table-card">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/comman.js"></script>
+  <script src="/js/manvendra.js"></script>
+</body>
+</html>

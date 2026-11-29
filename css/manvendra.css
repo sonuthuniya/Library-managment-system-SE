@@ -1,0 +1,64 @@
+/* ===================================================
+   MEMBER 2 STYLESHEET (Issue, Return, Students)
+   =================================================== */
+
+.issue-container, .student-container {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+}
+
+.issue-form-card, .student-form-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  height: fit-content;
+}
+
+.form-subheading {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  border-left: 4px solid var(--secondary-blue);
+  padding-left: 10px;
+}
+
+.issue-form-card .form-group, .student-form-card .form-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.issue-form-card label, .student-form-card label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.issue-form-card input, .issue-form-card select,
+.student-form-card input, .student-form-card select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.return-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.due-fine-badge {
+  color: var(--danger-red);
+  font-weight: bold;
+}
+
+.status-badge.returned {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Manage Books</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/sonu.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-book-open-reader brand-icon"></i>
+        <h2>Library<br>Management<br>System</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
+        <a href="manageBook.html" class="nav-item active"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
+        <a href="issueBook.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
+        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-menu bottom-menu">
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+      <div class="sidebar-quote">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Read • Learn • Grow</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars menu-toggle"></i>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search books by title or author...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-badge">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">2</span>
+          </div>
+          <div class="user-profile">
+            <i class="fa-solid fa-circle-user avatar"></i>
+            <span>Admin</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner -->
+      <section class="banner-card small-banner">
+        <div class="banner-icon-wrap">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <div class="banner-text">
+          <h1>Manage Books</h1>
+          <p>View, search, edit and delete books from library.</p>
+        </div>
+      </section>
+
+      <!-- Filter Controls Bar -->
+      <section class="table-filter-bar">
+        <div class="filter-input-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="tableSearch" placeholder="Search by title or author...">
+        </div>
+        <div class="filter-dropdown">
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Web Tech">Web Tech</option>
+            <option value="AI & ML">AI & ML</option>
+          </select>
+        </div>
+        <div class="filter-dropdown">
+          <select id="availabilityFilter">
+            <option value="All">All Availability</option>
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+        <a href="add-books.html" class="btn btn-primary add-book-btn">
+          <i class="fa-solid fa-plus"></i> Add New Book
+        </a>
+      </section>
+
+      <!-- Books Table View -->
+      <div class="table-card">
+        <table class="custom-table" id="booksTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Book Cover</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>ISBN</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody">
+            <!-- Dynamically populated via member1.js -->
+          </tbody>
+        </table>
+
+        <!-- Table Footer Pagination -->
+        <div class="table-pagination">
+          <span id="showingEntriesText">Showing 1 to 5 of 5 books</span>
+          <div class="pagination-buttons">
+            <button class="page-btn" disabled>Previous</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/comman.js"></script>
+  <script src="/js/sonu.js"></script>
+</body>
+</html>

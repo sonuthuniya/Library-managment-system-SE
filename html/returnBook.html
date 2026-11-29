@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Return Books</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/manvendra.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-book-open-reader brand-icon"></i>
+        <h2>Library<br>Management<br>System</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
+        <a href="issueBook.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
+        <a href="returnBook.html" class="nav-item active"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="nav-menu bottom-menu">
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars menu-toggle"></i>
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search returns...">
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-badge"><i class="fa-regular fa-bell"></i><span class="badge">2</span></div>
+          <div class="user-profile"><i class="fa-solid fa-circle-user avatar"></i><span>Admin</span></div>
+        </div>
+      </header>
+
+      <section class="banner-card">
+        <div class="banner-icon-wrap"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+        <div class="banner-text">
+          <h1>Process Book Returns</h1>
+          <p>Inspect active loans, accept returned copies, and calculate overdue penalties.</p>
+        </div>
+      </section>
+
+      <div class="table-card">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Loan ID</th>
+              <th>Book Title</th>
+              <th>Student</th>
+              <th>Due Date</th>
+              <th>Fine Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="returnTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/comman.js"></script>
+  <script src="/js/manvendra.js"></script>
+</body>
+</html>
