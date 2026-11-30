@@ -587,6 +587,20 @@
     if (searchInput) searchInput.addEventListener("input", renderStudents);
     if (deptFilter) deptFilter.addEventListener("change", renderStudents);
 
+    const importBtn = document.getElementById("importStudentsBtn");
+    if (importBtn && window.LMSImporter) {
+      importBtn.addEventListener("click", () => {
+        window.LMSImporter.openImportModal("students", renderStudents);
+      });
+    }
+
+    const exportBtn = document.getElementById("exportStudentsBtn");
+    if (exportBtn && window.LMSImporter) {
+      exportBtn.addEventListener("click", () => {
+        window.LMSImporter.exportRecords("students", "csv");
+      });
+    }
+
     renderStudents();
   }
 

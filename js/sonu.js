@@ -147,7 +147,8 @@
         return: { icon: "fa-rotate-left", bg: "green-bg" },
         add_student: { icon: "fa-user-plus", bg: "blue-bg" },
         edit_student: { icon: "fa-user-pen", bg: "blue-bg" },
-        delete_student: { icon: "fa-user-minus", bg: "red-bg" }
+        delete_student: { icon: "fa-user-minus", bg: "red-bg" },
+        profile: { icon: "fa-id-card", bg: "blue-bg" }
       };
 
       if (activities.length === 0) {
@@ -213,6 +214,17 @@
   function initAddBook() {
     const form = document.getElementById("addBookForm");
     if (!form) return;
+
+    const importBtn = document.getElementById("importBooksFromAddBtn");
+    if (importBtn && window.LMSImporter) {
+      importBtn.addEventListener("click", () => {
+        window.LMSImporter.openImportModal("books", () => {
+          setTimeout(() => {
+            window.location.href = "manageBook.html";
+          }, 500);
+        });
+      });
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -554,6 +566,23 @@
       availFilter.addEventListener("change", () => {
         currentPage = 1;
         renderTable();
+      });
+    }
+
+    const importBtn = document.getElementById("importBooksBtn");
+    if (importBtn && window.LMSImporter) {
+      importBtn.addEventListener("click", () => {
+        window.LMSImporter.openImportModal("books", () => {
+          currentPage = 1;
+          renderTable();
+        });
+      });
+    }
+
+    const exportBtn = document.getElementById("exportBooksBtn");
+    if (exportBtn && window.LMSImporter) {
+      exportBtn.addEventListener("click", () => {
+        window.LMSImporter.exportRecords("books", "csv");
       });
     }
 

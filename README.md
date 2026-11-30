@@ -4,7 +4,12 @@ A client-side web application for managing a college/institutional library catal
 
 ## Features
 
-- **Authentication Guard**: Session-backed login screen (`html/index.html`) with password visibility toggle and logout handling.
+- **Authentication & Admin Profile**:
+  - Session-backed login screen (`html/index.html`) with password visibility toggle and logout handling.
+  - Full Admin Profile modal (accessible from the top-right profile menu) to customize Display Name, Username, Role, Email, Phone, Avatar Color or Photo upload, view library quick-stats, and update login password.
+- **External File Import & Export (`js/importer.js`)**:
+  - Bulk-import **Books** (`addBook.html`, `manageBook.html`) and **Students** (`students.html`) from `.pdf`, `.txt`, `.json`, `.csv`, `.tsv`, and `.xml` files with drag-and-drop, live validation preview, duplicate handling (skip or update), and downloadable sample templates.
+  - One-click CSV export for both Books and Students.
 - **Real-Time Dashboard (`html/dashboard.html`)**:
   - Live KPI cards for Total Catalog Copies, Available Copies, Active Loans (with overdue count), and Registered Students.
   - Interactive Chart.js Doughnut chart (Circulation Overview) and grouped Bar chart (Catalog by Category).
@@ -32,7 +37,8 @@ Library_Management_system/
 │   ├── sonu.css            # Dashboard, Add Book, and Manage Books styles
 │   └── manvendra.css       # Issue, Return, and Student directory styles
 ├── js/
-│   ├── common.js           # Storage layer, seed data, auth guard, modals, toasts, header UI
+│   ├── common.js           # Storage layer, admin profile, auth guard, modals, toasts, header UI
+│   ├── importer.js         # External file parser (.pdf, .txt, .json, .csv, .tsv, .xml) & import modal
 │   ├── sonu.js             # Dashboard charts/feeds, Add Book, Manage Books controller
 │   └── manvendra.js        # Issue Books, Return Books, Students controller
 └── html/

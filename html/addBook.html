@@ -68,12 +68,17 @@
           </div>
           <div class="banner-text">
             <h1>Add New Book</h1>
-            <p>Fill in the details below to add a new title to the library catalog.</p>
+            <p>Add a single title manually or bulk-import books from PDF, TXT, JSON, CSV, or XML.</p>
           </div>
         </div>
-        <a href="manageBook.html" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
-          <i class="fa-solid fa-list"></i> View Catalog
-        </a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="importBooksFromAddBtn" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+            <i class="fa-solid fa-file-import"></i> Import File
+          </button>
+          <a href="manageBook.html" class="btn" style="background:#fff; color:var(--primary-blue);">
+            <i class="fa-solid fa-list"></i> View Catalog
+          </a>
+        </div>
       </section>
 
       <!-- Form Container Grid -->
@@ -144,6 +149,7 @@
   </div>
 
   <script src="../js/common.js"></script>
+  <script src="../js/importer.js"></script>
   <script src="../js/sonu.js"></script>
 </body>
 </html>

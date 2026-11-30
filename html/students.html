@@ -63,8 +63,16 @@
           <div class="banner-icon-wrap"><i class="fa-solid fa-user-graduate"></i></div>
           <div class="banner-text">
             <h1>Student Directory</h1>
-            <p>Register, search, edit, and manage active student library cardholders.</p>
+            <p>Register manually or bulk-import students from PDF, TXT, JSON, CSV, or XML.</p>
           </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="importStudentsBtn" class="btn" style="background:#fff; color:var(--primary-blue);">
+            <i class="fa-solid fa-file-import"></i> Import File
+          </button>
+          <button type="button" id="exportStudentsBtn" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+            <i class="fa-solid fa-download"></i> Export CSV
+          </button>
         </div>
       </section>
 
@@ -137,6 +145,7 @@
   </div>
 
   <script src="../js/common.js"></script>
+  <script src="../js/importer.js"></script>
   <script src="../js/manvendra.js"></script>
 </body>
 </html>

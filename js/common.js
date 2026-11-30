@@ -10,6 +10,7 @@
     ISSUES: "lms_issues",
     ACTIVITIES: "lms_activities",
     SETTINGS: "lms_settings",
+    PROFILE: "lms_admin_profile",
     SIDEBAR: "lms_sidebar_collapsed"
   };
 
@@ -370,13 +371,13 @@
     if (existing) existing.remove();
   }
 
-  function openCustomModal({ title, iconClass = "fa-circle-info", bodyHtml, footerHtml = "", onMount }) {
+  function openCustomModal({ title, iconClass = "fa-circle-info", bodyHtml, footerHtml = "", wide = false, onMount }) {
     closeActiveModal();
     const backdrop = document.createElement("div");
     backdrop.id = "lms-modal-backdrop";
     backdrop.className = "modal-backdrop open";
     backdrop.innerHTML = `
-      <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-dialog ${wide ? "modal-lg" : ""}" role="dialog" aria-modal="true">
         <div class="modal-header">
           <h3><i class="fa-solid ${escapeHtml(iconClass)}"></i> ${escapeHtml(title)}</h3>
           <button type="button" class="modal-close" aria-label="Close">&times;</button>
@@ -437,6 +438,348 @@
 
       const confirmBtn = backdrop.querySelector('[data-action="confirm"]');
       if (confirmBtn) confirmBtn.focus();
+    });
+  }
+
+  // ==========================================
+  // ADMIN PROFILE MANAGEMENT
+  // ==========================================
+  const AVATAR_SWATCHES = ["#2563eb", "#059669", "#7c3aed", "#d97706", "#dc2626", "#0f172a"];
+
+  function getDefaultAdminProfile() {
+    return {
+      username: "admin",
+      password: "admin123",
+      displayName: "Admin",
+      role: "Chief Librarian",
+      email: "admin@library.edu",
+      phone: "+91 98765 43210",
+      avatarColor: "#2563eb",
+      avatarImage: "",
+      lastLogin: null
+    };
+  }
+
+  function getAdminProfile() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
+      if (!raw) {
+        const defaults = getDefaultAdminProfile();
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(defaults));
+        return defaults;
+      }
+      return Object.assign(getDefaultAdminProfile(), JSON.parse(raw));
+    } catch {
+      return getDefaultAdminProfile();
+    }
+  }
+
+  function saveAdminProfile(next) {
+    const merged = Object.assign(getDefaultAdminProfile(), next);
+    localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(merged));
+    return merged;
+  }
+
+  function getInitials(name) {
+    const parts = String(name || "AD").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function renderAvatarHtml(profile, sizeClass = "profile-avatar-badge") {
+    if (profile.avatarImage) {
+      return `<span class="${sizeClass}" style="background:${escapeHtml(profile.avatarColor)};"><img src="${escapeHtml(profile.avatarImage)}" alt="${escapeHtml(profile.displayName)}"></span>`;
+    }
+    return `<span class="${sizeClass}" style="background:${escapeHtml(profile.avatarColor)};">${escapeHtml(getInitials(profile.displayName))}</span>`;
+  }
+
+  function authenticateAdmin(username, password) {
+    const profile = getAdminProfile();
+    if (username === profile.username && password === profile.password) {
+      profile.lastLogin = new Date().toISOString();
+      saveAdminProfile(profile);
+      sessionStorage.setItem("lms_auth", "true");
+      sessionStorage.setItem("lms_user", profile.displayName);
+      return { ok: true, profile };
+    }
+    return { ok: false };
+  }
+
+  function syncProfileUI() {
+    const profile = getAdminProfile();
+    const profileEl = document.querySelector(".user-profile");
+    if (profileEl) {
+      profileEl.innerHTML = `
+        ${renderAvatarHtml(profile, "profile-avatar-badge")}
+        <div class="profile-meta">
+          <span class="profile-name">${escapeHtml(profile.displayName)}</span>
+          <span class="profile-role">${escapeHtml(profile.role)}</span>
+        </div>
+        <i class="fa-solid fa-chevron-down" style="font-size:11px; color:var(--text-muted);"></i>
+      `;
+    }
+
+    const dropdownHeader = document.querySelector(".profile-dropdown-header");
+    if (dropdownHeader) {
+      dropdownHeader.innerHTML = `
+        ${renderAvatarHtml(profile, "profile-avatar-badge")}
+        <div style="min-width:0;">
+          <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(profile.displayName)}</strong>
+          <small>${escapeHtml(profile.role)}</small>
+          <small style="font-size:11px;">${escapeHtml(profile.email)}</small>
+        </div>
+      `;
+    }
+
+    const welcomeEl = document.getElementById("welcomeAdminName");
+    if (welcomeEl) {
+      welcomeEl.textContent = profile.displayName;
+    }
+  }
+
+  function openAdminProfileModal(initialTab = "profile") {
+    const profile = getAdminProfile();
+    const booksCount = getStoredBooks().length;
+    const studentsCount = getStoredStudents().length;
+    const activeLoansCount = getStoredIssues().filter((i) => i.status === "Issued").length;
+    const lastLoginText = profile.lastLogin ? formatRelativeTime(profile.lastLogin) : "Current session";
+
+    openCustomModal({
+      title: "Admin Profile",
+      iconClass: "fa-id-card",
+      wide: true,
+      bodyHtml: `
+        <div class="profile-modal-hero">
+          <div id="modalAvatarPreview">${renderAvatarHtml(profile, "profile-avatar-lg")}</div>
+          <div style="flex:1; min-width:200px;">
+            <div style="font-size:18px; font-weight:700;" id="modalHeroName">${escapeHtml(profile.displayName)}</div>
+            <div style="font-size:13px; color:var(--text-muted);" id="modalHeroSub">${escapeHtml(profile.role)} • ${escapeHtml(profile.email)}</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Last sign-in: ${escapeHtml(lastLoginText)}</div>
+            <div class="avatar-color-row">
+              ${AVATAR_SWATCHES.map(
+                (hex) =>
+                  `<button type="button" class="avatar-swatch ${profile.avatarColor === hex ? "active" : ""}" data-swatch="${hex}" style="background:${hex};" title="Avatar color"></button>`
+              ).join("")}
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer; margin-left:6px;">
+                <i class="fa-solid fa-camera"></i> Photo
+                <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="removePhotoBtn" ${profile.avatarImage ? "" : 'style="display:none;"'}>
+                <i class="fa-solid fa-xmark"></i> Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="profile-stat-chip">
+            <strong>${booksCount}</strong>
+            <span>Catalog Titles</span>
+          </div>
+          <div class="profile-stat-chip">
+            <strong>${studentsCount}</strong>
+            <span>Students</span>
+          </div>
+          <div class="profile-stat-chip">
+            <strong>${activeLoansCount}</strong>
+            <span>Active Loans</span>
+          </div>
+        </div>
+
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn ${initialTab === "profile" ? "active" : ""}" data-tab="profile">
+            <i class="fa-solid fa-user-pen"></i> Profile Details
+          </button>
+          <button type="button" class="modal-tab-btn ${initialTab === "security" ? "active" : ""}" data-tab="security">
+            <i class="fa-solid fa-shield-halved"></i> Security &amp; Password
+          </button>
+        </div>
+
+        <div id="tabPanelProfile" style="${initialTab === "profile" ? "" : "display:none;"}">
+          <form id="adminProfileForm" style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>Display Name <span>*</span></label>
+                <input type="text" id="profDisplayName" value="${escapeHtml(profile.displayName)}" required>
+              </div>
+              <div class="form-group">
+                <label>Username (for Login) <span>*</span></label>
+                <input type="text" id="profUsername" value="${escapeHtml(profile.username)}" required>
+              </div>
+              <div class="form-group">
+                <label>Role / Designation <span>*</span></label>
+                <input type="text" id="profRole" value="${escapeHtml(profile.role)}" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="profPhone" value="${escapeHtml(profile.phone || "")}" placeholder="+91 ...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address <span>*</span></label>
+              <input type="email" id="profEmail" value="${escapeHtml(profile.email)}" required>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="tabPanelSecurity" style="${initialTab === "security" ? "" : "display:none;"}">
+          <form id="adminPasswordForm" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="form-group">
+              <label>Current Password <span>*</span></label>
+              <input type="password" id="profCurrentPwd" placeholder="Enter current password" required>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>New Password <span>*</span></label>
+                <input type="password" id="profNewPwd" minlength="6" placeholder="Min 6 characters" required>
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password <span>*</span></label>
+                <input type="password" id="profConfirmPwd" minlength="6" placeholder="Repeat new password" required>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> Update Password</button>
+            </div>
+          </form>
+        </div>
+      `,
+      footerHtml: `<button type="button" class="btn btn-secondary" data-action="close">Close</button>`,
+      onMount: (el, close) => {
+        el.querySelector('[data-action="close"]').addEventListener("click", close);
+
+        let workingAvatarColor = profile.avatarColor;
+        let workingAvatarImage = profile.avatarImage;
+
+        function refreshPreview() {
+          const preview = el.querySelector("#modalAvatarPreview");
+          const tempProfile = Object.assign({}, getAdminProfile(), {
+            displayName: el.querySelector("#profDisplayName").value.trim() || profile.displayName,
+            avatarColor: workingAvatarColor,
+            avatarImage: workingAvatarImage
+          });
+          preview.innerHTML = renderAvatarHtml(tempProfile, "profile-avatar-lg");
+          el.querySelector("#removePhotoBtn").style.display = workingAvatarImage ? "inline-flex" : "none";
+        }
+
+        el.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el.querySelectorAll(".modal-tab-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const tab = btn.dataset.tab;
+            el.querySelector("#tabPanelProfile").style.display = tab === "profile" ? "" : "none";
+            el.querySelector("#tabPanelSecurity").style.display = tab === "security" ? "" : "none";
+          });
+        });
+
+        el.querySelectorAll(".avatar-swatch").forEach((swatch) => {
+          swatch.addEventListener("click", () => {
+            el.querySelectorAll(".avatar-swatch").forEach((s) => s.classList.remove("active"));
+            swatch.classList.add("active");
+            workingAvatarColor = swatch.dataset.swatch;
+            const current = getAdminProfile();
+            current.avatarColor = workingAvatarColor;
+            saveAdminProfile(current);
+            refreshPreview();
+            syncProfileUI();
+          });
+        });
+
+        el.querySelector("#profilePhotoInput").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (file.size > 600 * 1024) {
+            showToast("Please choose an image smaller than 600 KB.", "warning");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            workingAvatarImage = String(reader.result || "");
+            const current = getAdminProfile();
+            current.avatarImage = workingAvatarImage;
+            saveAdminProfile(current);
+            refreshPreview();
+            syncProfileUI();
+            showToast("Profile photo updated.", "success");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        el.querySelector("#removePhotoBtn").addEventListener("click", () => {
+          workingAvatarImage = "";
+          const current = getAdminProfile();
+          current.avatarImage = "";
+          saveAdminProfile(current);
+          refreshPreview();
+          syncProfileUI();
+          showToast("Profile photo removed.", "info");
+        });
+
+        el.querySelector("#adminProfileForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const displayName = el.querySelector("#profDisplayName").value.trim();
+          const username = el.querySelector("#profUsername").value.trim();
+          const role = el.querySelector("#profRole").value.trim();
+          const phone = el.querySelector("#profPhone").value.trim();
+          const email = el.querySelector("#profEmail").value.trim();
+
+          if (!displayName || !username || !role || !email) {
+            showToast("Please fill all required profile fields.", "error");
+            return;
+          }
+
+          const current = getAdminProfile();
+          const updated = saveAdminProfile(
+            Object.assign(current, {
+              displayName,
+              username,
+              role,
+              phone,
+              email,
+              avatarColor: workingAvatarColor,
+              avatarImage: workingAvatarImage
+            })
+          );
+
+          sessionStorage.setItem("lms_user", updated.displayName);
+          el.querySelector("#modalHeroName").textContent = updated.displayName;
+          el.querySelector("#modalHeroSub").textContent = `${updated.role} • ${updated.email}`;
+          refreshPreview();
+          syncProfileUI();
+          logActivity("profile", `Updated admin profile (${updated.displayName})`);
+          showToast("Admin profile saved.", "success");
+        });
+
+        el.querySelector("#adminPasswordForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const cur = el.querySelector("#profCurrentPwd").value;
+          const next = el.querySelector("#profNewPwd").value;
+          const conf = el.querySelector("#profConfirmPwd").value;
+
+          const current = getAdminProfile();
+          if (cur !== current.password) {
+            showToast("Current password is incorrect.", "error");
+            return;
+          }
+          if (next.length < 6) {
+            showToast("New password must be at least 6 characters.", "error");
+            return;
+          }
+          if (next !== conf) {
+            showToast("New password and confirmation do not match.", "error");
+            return;
+          }
+
+          current.password = next;
+          saveAdminProfile(current);
+          el.querySelector("#adminPasswordForm").reset();
+          logActivity("profile", "Admin password updated");
+          showToast("Password updated successfully.", "success");
+        });
+      }
     });
   }
 
@@ -724,10 +1067,6 @@
     // 5. User Profile Dropdown
     const profileEl = document.querySelector(".user-profile");
     if (profileEl && !profileEl.closest(".profile-wrapper")) {
-      const userLabel = sessionStorage.getItem("lms_user") || "Admin";
-      const nameSpan = profileEl.querySelector("span");
-      if (nameSpan) nameSpan.textContent = userLabel;
-
       const wrapper = document.createElement("div");
       wrapper.className = "profile-wrapper";
       profileEl.parentNode.insertBefore(wrapper, profileEl);
@@ -736,6 +1075,13 @@
       const menu = document.createElement("div");
       menu.className = "popover-menu profile-dropdown";
       menu.innerHTML = `
+        <div class="profile-dropdown-header"></div>
+        <button type="button" class="profile-dropdown-item" data-profile-action="profile">
+          <i class="fa-solid fa-id-card"></i> My Profile
+        </button>
+        <button type="button" class="profile-dropdown-item" data-profile-action="security">
+          <i class="fa-solid fa-shield-halved"></i> Change Password
+        </button>
         <button type="button" class="profile-dropdown-item" data-profile-action="settings">
           <i class="fa-solid fa-gear"></i> Library Settings
         </button>
@@ -744,6 +1090,18 @@
         </a>
       `;
       wrapper.appendChild(menu);
+
+      syncProfileUI();
+
+      menu.querySelector('[data-profile-action="profile"]').addEventListener("click", () => {
+        menu.classList.remove("open");
+        openAdminProfileModal("profile");
+      });
+
+      menu.querySelector('[data-profile-action="security"]').addEventListener("click", () => {
+        menu.classList.remove("open");
+        openAdminProfileModal("security");
+      });
 
       menu.querySelector('[data-profile-action="settings"]').addEventListener("click", () => {
         menu.classList.remove("open");
@@ -888,6 +1246,11 @@
     formatRelativeTime,
     getSettings,
     saveSettings,
+    getAdminProfile,
+    saveAdminProfile,
+    authenticateAdmin,
+    openAdminProfileModal,
+    syncProfileUI,
     getStoredBooks,
     saveBooks,
     getStoredStudents,

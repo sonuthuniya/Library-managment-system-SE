@@ -417,14 +417,60 @@ body {
 .user-profile {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   cursor: pointer;
   padding: 5px 12px 5px 6px;
   border-radius: 30px;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.user-profile:hover {
+  border-color: var(--secondary-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--secondary-blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.profile-avatar-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.profile-meta .profile-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.profile-meta .profile-role {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .avatar {
@@ -433,7 +479,28 @@ body {
 }
 
 .profile-dropdown {
-  width: 210px;
+  width: 255px;
+}
+
+.profile-dropdown-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--card-subtle);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.profile-dropdown-header strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-dark);
+}
+
+.profile-dropdown-header small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 .profile-dropdown-item {
@@ -457,6 +524,7 @@ body {
 
 .profile-dropdown-item.danger {
   color: var(--danger-red);
+  border-top: 1px solid var(--border-color);
 }
 
 /* ===================================================
@@ -718,6 +786,191 @@ body {
   animation: modalFadeIn 0.18s ease-out;
 }
 
+.modal-dialog.modal-lg {
+  max-width: 780px;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 18px;
+}
+
+.modal-tab-btn {
+  padding: 9px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-tab-btn.active {
+  color: var(--secondary-blue);
+  border-bottom-color: var(--secondary-blue);
+}
+
+/* Admin Profile Modal */
+.profile-modal-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border-color);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--secondary-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.profile-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.avatar-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.avatar-swatch.active {
+  border-color: var(--text-dark);
+  transform: scale(1.1);
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.profile-stat-chip {
+  background: var(--card-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.profile-stat-chip strong {
+  display: block;
+  font-size: 18px;
+}
+
+.profile-stat-chip span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* External File Importer UI */
+.import-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 26px 20px;
+  text-align: center;
+  background: var(--card-subtle);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  margin-bottom: 16px;
+}
+
+.import-dropzone:hover,
+.import-dropzone.dragover {
+  border-color: var(--secondary-blue);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.import-dropzone i {
+  font-size: 32px;
+  color: var(--secondary-blue);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.import-format-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.format-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.import-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.import-preview-wrap {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.template-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
 @keyframes modalFadeIn {
   from { opacity: 0; transform: translateY(-10px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -947,7 +1200,8 @@ body {
     max-width: 200px;
   }
 
-  .user-profile span {
+  .user-profile .profile-meta,
+  .user-profile > span {
     display: none;
   }
 

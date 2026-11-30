@@ -68,12 +68,20 @@
           </div>
           <div class="banner-text">
             <h1>Manage Books</h1>
-            <p>View, search, filter, edit, and manage catalog inventory.</p>
+            <p>View, search, filter, edit, and import/export catalog inventory.</p>
           </div>
         </div>
-        <a href="addBook.html" class="btn" style="background:#fff; color:var(--primary-blue);">
-          <i class="fa-solid fa-plus"></i> Add New Book
-        </a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="importBooksBtn" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+            <i class="fa-solid fa-file-import"></i> Import File
+          </button>
+          <button type="button" id="exportBooksBtn" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+            <i class="fa-solid fa-download"></i> Export CSV
+          </button>
+          <a href="addBook.html" class="btn" style="background:#fff; color:var(--primary-blue);">
+            <i class="fa-solid fa-plus"></i> Add New Book
+          </a>
+        </div>
       </section>
 
       <!-- Filter Controls Bar -->
@@ -131,6 +139,7 @@
   </div>
 
   <script src="../js/common.js"></script>
+  <script src="../js/importer.js"></script>
   <script src="../js/sonu.js"></script>
 </body>
 </html>

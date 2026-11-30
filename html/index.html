@@ -68,9 +68,7 @@
         const u = document.getElementById("username").value.trim();
         const p = pwdInput.value.trim();
 
-        if (u === "admin" && p === "admin123") {
-          sessionStorage.setItem("lms_auth", "true");
-          sessionStorage.setItem("lms_user", "Admin");
+        if (LMS.authenticateAdmin(u, p).ok) {
           window.location.href = "dashboard.html";
         } else {
           errorBox.classList.add("visible");
