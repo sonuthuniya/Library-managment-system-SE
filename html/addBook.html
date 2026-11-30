@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library Management System - Add Book</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/sonu.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sonu.css">
 </head>
 <body>
   <div class="app-container">
@@ -17,17 +17,17 @@
         <h2>Library<br>Management<br>System</h2>
       </div>
       <nav class="nav-menu">
-        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
-        <a href="addBook.html" class="nav-item active"><i class="fa-solid fa-book-medical"></i> Add Books</a>
-        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
-        <a href="issueBook.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
-        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
-        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="addBook.html" class="nav-item active"><i class="fa-solid fa-book-medical"></i> <span>Add Books</span></a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> <span>Manage Books</span></a>
+        <a href="issueBook.html" class="nav-item"><i class="fa-solid fa-hand-holding-hand"></i> <span>Issue Books</span></a>
+        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> <span>Return Books</span></a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> <span>Students</span></a>
       </nav>
       <div class="sidebar-divider"></div>
       <div class="nav-menu bottom-menu">
-        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
-        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span></a>
       </div>
       <div class="sidebar-quote">
         <i class="fa-solid fa-book-open"></i>
@@ -39,39 +39,45 @@
     <main class="main-content">
       <header class="top-header">
         <div class="header-left">
-          <i class="fa-solid fa-bars menu-toggle"></i>
+          <button type="button" class="menu-toggle" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
           <div class="header-search">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search books, students...">
+            <input type="text" placeholder="Search books, ISBN, or students...">
           </div>
         </div>
         <div class="header-right">
-          <div class="notification-badge">
+          <div class="notification-badge" title="Alerts & Due Dates">
             <i class="fa-regular fa-bell"></i>
-            <span class="badge">2</span>
+            <span class="badge hidden">0</span>
           </div>
           <div class="user-profile">
             <i class="fa-solid fa-circle-user avatar"></i>
             <span>Admin</span>
-            <i class="fa-solid fa-chevron-down"></i>
+            <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-muted);"></i>
           </div>
         </div>
       </header>
 
       <!-- Banner -->
       <section class="banner-card small-banner">
-        <div class="banner-icon-wrap">
-          <i class="fa-solid fa-book-medical"></i>
+        <div class="banner-left">
+          <div class="banner-icon-wrap">
+            <i class="fa-solid fa-book-medical"></i>
+          </div>
+          <div class="banner-text">
+            <h1>Add New Book</h1>
+            <p>Fill in the details below to add a new title to the library catalog.</p>
+          </div>
         </div>
-        <div class="banner-text">
-          <h1>Add New Book</h1>
-          <p>Fill in the details to add a new book to the library.</p>
-        </div>
+        <a href="manageBook.html" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+          <i class="fa-solid fa-list"></i> View Catalog
+        </a>
       </section>
 
       <!-- Form Container Grid -->
       <div class="form-container-card">
-        <!-- Left Illustration/Quote -->
         <div class="form-promo-card">
           <div class="stacked-books-illustration">
             <div class="book blue-stack"></div>
@@ -84,50 +90,49 @@
           </div>
         </div>
 
-        <!-- Right Form Area -->
         <div class="form-wrapper">
           <h2 class="form-title">Book Details</h2>
           <form id="addBookForm">
             <div class="form-grid">
               <div class="form-group">
-                <label><i class="fa-solid fa-book"></i> Book Title <span>*</span></label>
+                <label for="bookTitle"><i class="fa-solid fa-book"></i> Book Title <span>*</span></label>
                 <input type="text" id="bookTitle" placeholder="Enter book title" required>
               </div>
 
               <div class="form-group">
-                <label><i class="fa-solid fa-user"></i> Author <span>*</span></label>
+                <label for="bookAuthor"><i class="fa-solid fa-user"></i> Author <span>*</span></label>
                 <input type="text" id="bookAuthor" placeholder="Enter author name" required>
               </div>
 
               <div class="form-group">
-                <label><i class="fa-solid fa-barcode"></i> ISBN <span>*</span></label>
-                <input type="text" id="bookISBN" placeholder="Enter ISBN number (e.g. 9780132350884)" required>
+                <label for="bookISBN"><i class="fa-solid fa-barcode"></i> ISBN <span>*</span></label>
+                <input type="text" id="bookISBN" placeholder="e.g. 9780132350884" required>
               </div>
 
               <div class="form-group">
-                <label><i class="fa-solid fa-shapes"></i> Category <span>*</span></label>
+                <label for="bookCategory"><i class="fa-solid fa-shapes"></i> Category <span>*</span></label>
                 <select id="bookCategory" required>
                   <option value="" disabled selected>Select Category</option>
                   <option value="Programming">Programming</option>
                   <option value="Computer Science">Computer Science</option>
                   <option value="Web Tech">Web Tech</option>
-                  <option value="AI & ML">AI & ML</option>
+                  <option value="AI & ML">AI &amp; ML</option>
                   <option value="Database">Database</option>
+                  <option value="Networking">Networking</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label><i class="fa-solid fa-layer-group"></i> Quantity <span>*</span></label>
+                <label for="bookQuantity"><i class="fa-solid fa-layer-group"></i> Quantity <span>*</span></label>
                 <input type="number" id="bookQuantity" min="1" placeholder="Enter quantity" required>
               </div>
 
               <div class="form-group full-width">
-                <label><i class="fa-solid fa-circle-info"></i> Description</label>
+                <label for="bookDescription"><i class="fa-solid fa-circle-info"></i> Description</label>
                 <textarea id="bookDescription" rows="4" placeholder="Enter book description..."></textarea>
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="form-actions">
               <button type="reset" class="btn btn-secondary"><i class="fa-solid fa-rotate-right"></i> Reset</button>
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Book</button>
@@ -138,7 +143,7 @@
     </main>
   </div>
 
-  <script src="/js/comman.js"></script>
-  <script src="/js/sonu.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/sonu.js"></script>
 </body>
 </html>

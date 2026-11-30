@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library Management System - Login</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="login-body">
   <div class="login-card">
@@ -15,36 +15,69 @@
       <p>Sign in to your administration dashboard</p>
     </div>
 
+    <div id="loginError" class="login-error" role="alert">
+      <i class="fa-solid fa-circle-exclamation"></i> Invalid username or password.
+    </div>
+
     <form id="loginForm" class="login-form">
       <div class="form-group">
-        <label><i class="fa-solid fa-envelope"></i> Username / Email</label>
-        <input type="text" id="username" placeholder="admin" value="admin" required>
+        <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+        <input type="text" id="username" placeholder="Enter username" value="admin" autocomplete="username" required>
       </div>
 
       <div class="form-group">
-        <label><i class="fa-solid fa-lock"></i> Password</label>
-        <input type="password" id="password" placeholder="••••••••" value="admin123" required>
+        <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+        <div class="password-input-wrap">
+          <input type="password" id="password" placeholder="Enter password" value="admin123" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" class="password-toggle" aria-label="Toggle password visibility">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
       </div>
 
       <button type="submit" class="btn btn-primary login-btn">
         <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
       </button>
     </form>
+
+    <div class="login-hint">
+      Demo credentials: <strong>admin</strong> / <strong>admin123</strong>
+    </div>
   </div>
 
-  <script src="js/common.js"></script>
+  <script src="../js/common.js"></script>
   <script>
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const u = document.getElementById("username").value.trim();
-      const p = document.getElementById("password").value.trim();
-      if (u === "admin" && p === "admin123") {
-        sessionStorage.setItem("lms_auth", "true");
-        window.location.href = "dashboard.html";
-      } else {
-        alert("Invalid credentials! Try admin / admin123");
-      }
-    });
+    (function () {
+      const form = document.getElementById("loginForm");
+      const errorBox = document.getElementById("loginError");
+      const pwdInput = document.getElementById("password");
+      const toggleBtn = document.getElementById("togglePassword");
+
+      toggleBtn.addEventListener("click", function () {
+        const isPassword = pwdInput.type === "password";
+        pwdInput.type = isPassword ? "text" : "password";
+        toggleBtn.innerHTML = isPassword
+          ? '<i class="fa-regular fa-eye-slash"></i>'
+          : '<i class="fa-regular fa-eye"></i>';
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errorBox.classList.remove("visible");
+
+        const u = document.getElementById("username").value.trim();
+        const p = pwdInput.value.trim();
+
+        if (u === "admin" && p === "admin123") {
+          sessionStorage.setItem("lms_auth", "true");
+          sessionStorage.setItem("lms_user", "Admin");
+          window.location.href = "dashboard.html";
+        } else {
+          errorBox.classList.add("visible");
+          pwdInput.focus();
+        }
+      });
+    })();
   </script>
 </body>
 </html>

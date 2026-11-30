@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library Management System - Issue Books</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/manvendra.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/manvendra.css">
 </head>
 <body>
   <div class="app-container">
@@ -16,41 +16,59 @@
         <h2>Library<br>Management<br>System</h2>
       </div>
       <nav class="nav-menu">
-        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a>
-        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> Add Books</a>
-        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Manage Books</a>
-        <a href="issueBook.html" class="nav-item active"><i class="fa-solid fa-hand-holding-hand"></i> Issue Books</a>
-        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> Return Books</a>
-        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> Students</a>
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="addBook.html" class="nav-item"><i class="fa-solid fa-book-medical"></i> <span>Add Books</span></a>
+        <a href="manageBook.html" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> <span>Manage Books</span></a>
+        <a href="issueBook.html" class="nav-item active"><i class="fa-solid fa-hand-holding-hand"></i> <span>Issue Books</span></a>
+        <a href="returnBook.html" class="nav-item"><i class="fa-solid fa-arrow-right-arrow-left"></i> <span>Return Books</span></a>
+        <a href="students.html" class="nav-item"><i class="fa-solid fa-user-group"></i> <span>Students</span></a>
       </nav>
       <div class="sidebar-divider"></div>
       <div class="nav-menu bottom-menu">
-        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
-        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        <a href="#settings" class="nav-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Logout</span></a>
+      </div>
+      <div class="sidebar-quote">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Read • Learn • Grow</span>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="top-header">
         <div class="header-left">
-          <i class="fa-solid fa-bars menu-toggle"></i>
+          <button type="button" class="menu-toggle" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
           <div class="header-search">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search circulation...">
+            <input type="text" placeholder="Search books, ISBN, or students...">
           </div>
         </div>
         <div class="header-right">
-          <div class="notification-badge"><i class="fa-regular fa-bell"></i><span class="badge">2</span></div>
-          <div class="user-profile"><i class="fa-solid fa-circle-user avatar"></i><span>Admin</span></div>
+          <div class="notification-badge" title="Alerts & Due Dates">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge hidden">0</span>
+          </div>
+          <div class="user-profile">
+            <i class="fa-solid fa-circle-user avatar"></i>
+            <span>Admin</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-muted);"></i>
+          </div>
         </div>
       </header>
 
-      <section class="banner-card">
-        <div class="banner-icon-wrap"><i class="fa-solid fa-hand-holding-hand"></i></div>
-        <div class="banner-text">
-          <h1>Issue Book to Student</h1>
-          <p>Assign books to registered students and establish return due dates.</p>
+      <section class="banner-card small-banner">
+        <div class="banner-left">
+          <div class="banner-icon-wrap"><i class="fa-solid fa-hand-holding-hand"></i></div>
+          <div class="banner-text">
+            <h1>Issue Book to Student</h1>
+            <p>Assign available books to registered students and set return due dates.</p>
+          </div>
         </div>
+        <a href="returnBook.html" class="btn" style="background:rgba(255,255,255,0.2); color:#fff;">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i> Process Returns
+        </a>
       </section>
 
       <div class="issue-container">
@@ -59,33 +77,45 @@
           <h2 class="form-subheading">Issue Details</h2>
           <form id="issueBookForm">
             <div class="form-group">
-              <label>Select Book</label>
+              <label for="issueBookSelect">Select Book <span>*</span></label>
               <select id="issueBookSelect" required>
                 <option value="" disabled selected>Choose Book</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Select Student</label>
+              <label for="issueStudentSelect">Select Student <span>*</span></label>
               <select id="issueStudentSelect" required>
                 <option value="" disabled selected>Choose Student</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Issue Date</label>
+              <label for="issueDate">Issue Date <span>*</span></label>
               <input type="date" id="issueDate" required>
             </div>
             <div class="form-group">
-              <label>Due Date</label>
+              <label for="dueDate">Due Date <span>*</span></label>
               <input type="date" id="dueDate" required>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
               <i class="fa-solid fa-check"></i> Issue Book
             </button>
           </form>
         </div>
 
-        <!-- Currently Issued Table -->
+        <!-- Circulation Log Table -->
         <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Circulation Log</h3>
+            <div class="toolbar-controls">
+              <input type="text" id="issueSearch" placeholder="Search book or student...">
+              <select id="issueStatusFilter" aria-label="Filter loan status">
+                <option value="All">All Loans</option>
+                <option value="Issued">Active Issued</option>
+                <option value="Overdue">Overdue</option>
+                <option value="Returned">Returned</option>
+              </select>
+            </div>
+          </div>
           <table class="custom-table">
             <thead>
               <tr>
@@ -104,7 +134,7 @@
     </main>
   </div>
 
-  <script src="/js/comman.js"></script>
-  <script src="/js/manvendra.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/manvendra.js"></script>
 </body>
 </html>
